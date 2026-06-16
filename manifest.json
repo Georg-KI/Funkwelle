@@ -1,0 +1,16 @@
+{
+  "name": "Funkwelle — Live Radio US/CA/AU",
+  "short_name": "Funkwelle",
+  "description": "Live-Streaming öffentlich verfügbarer Radiosender aus den USA, Kanada und Australien.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11161E",
+  "theme_color": "#11161E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

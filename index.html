@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funkwelle — Live Radio US/CA/AU</title>
+<meta name="description" content="Live-Streaming öffentlich verfügbarer Radiosender aus den USA, Kanada und Australien.">
+<meta name="theme-color" content="#11161E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Funkwelle">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TUNER / NOW PLAYING -->
+  <header class="tuner" id="tuner">
+    <div class="tuner-glass">
+      <div class="tuner-row1">
+        <span class="tuner-led" id="led" aria-hidden="true"></span>
+        <span class="tuner-status" id="tunerStatus">KEIN EMPFANG</span>
+        <span class="tuner-codec" id="tunerCodec"></span>
+      </div>
+      <div class="tuner-name" id="tunerName">Sender auswählen</div>
+      <div class="tuner-sub" id="tunerSub">Wähle unten ein Land und tippe auf einen Sender</div>
+      <div class="vu" id="vu" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="playPauseBtn" class="ctrl-btn ctrl-main" aria-label="Abspielen/Pause" disabled>
+        <svg id="iconPlay" viewBox="0 0 24 24" width="22" height="22"><path d="M7 5l13 7-13 7V5z" fill="currentColor"/></svg>
+        <svg id="iconPause" viewBox="0 0 24 24" width="22" height="22" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+      </button>
+      <button id="stopBtn" class="ctrl-btn" aria-label="Stop" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></svg>
+      </button>
+      <div class="vol-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="currentColor"/></svg>
+        <input id="volume" type="range" min="0" max="100" value="80" aria-label="Lautstärke">
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Länderauswahl"></nav>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" width="16" height="16" class="search-icon" aria-hidden="true"><path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    <input id="searchInput" type="text" placeholder="Sender, Stadt oder Genre suchen…" autocomplete="off">
+  </div>
+
+  <!-- LIST -->
+  <main class="list-wrap">
+    <div id="listStatus" class="list-status" hidden></div>
+    <ul id="stationList" class="station-list" aria-live="polite"></ul>
+  </main>
+
+  <p class="footnote">Senderdaten via <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio&nbsp;Browser</a> — ein offenes Verzeichnis öffentlicher Internetradios. Manche Streams können vorübergehend nicht erreichbar sein.</p>
+</div>
+
+<audio id="audioEl" preload="none" crossorigin="anonymous"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
